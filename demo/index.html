@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScrollGrab Demo — Mailbox</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; overflow: hidden; }
+  body { font: 14px/1.5 -apple-system, BlinkMacSystemFont, sans-serif; color: #1f2937; display: grid; grid-template-columns: 200px 320px 1fr; grid-template-rows: 52px 1fr; background: #f3f4f6; }
+  header { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; padding: 0 20px; background: #fff; border-bottom: 1px solid #e5e7eb; }
+  .logo { width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, #4F46E5, #7C3AED); }
+  .search { margin-left: 24px; flex: 0 1 420px; padding: 7px 12px; border-radius: 8px; background: #f3f4f6; color: #9ca3af; }
+  nav { padding: 16px 12px; }
+  nav div { padding: 7px 12px; border-radius: 8px; color: #4b5563; }
+  nav .active { background: #ede9fe; color: #5b21b6; font-weight: 600; }
+  .list { overflow-y: auto; background: #fff; border-right: 1px solid #e5e7eb; }
+  .item { padding: 12px 16px; border-bottom: 1px solid #f3f4f6; }
+  .item.selected { background: #f5f3ff; border-left: 3px solid #7C3AED; }
+  .item b { display: block; } .item span { color: #6b7280; font-size: 13px; }
+  .body { overflow-y: auto; background: #fff; position: relative; }
+  .subject { position: sticky; top: 0; background: rgba(255,255,255,0.95); backdrop-filter: blur(6px); padding: 18px 40px; border-bottom: 1px solid #e5e7eb; }
+  .subject h1 { font-size: 20px; margin: 0; } .subject p { margin: 2px 0 0; color: #6b7280; }
+  article { padding: 24px 40px 60px; max-width: 760px; }
+  .day { margin: 28px 0; }
+  .photo { height: 170px; border-radius: 12px; margin: 12px 0; display: flex; align-items: flex-end; padding: 14px; color: #fff; font-weight: 600; }
+  table { border-collapse: collapse; width: 100%; } td { padding: 6px 8px; border-bottom: 1px solid #f3f4f6; }
+  .chat { position: fixed; right: 28px; bottom: 28px; width: 52px; height: 52px; border-radius: 50%; background: #7C3AED; color: #fff; display: grid; place-items: center; font-size: 22px; box-shadow: 0 6px 20px rgba(124,58,237,0.4); }
+</style>
+</head>
+<body>
+<header><div class="logo"></div><b>Mailbox</b><div class="search">Search mail</div></header>
+<nav>
+  <div class="active">Inbox</div><div>Starred</div><div>Sent</div><div>Drafts</div><div>Archive</div>
+</nav>
+<div class="list" id="list"></div>
+<div class="body">
+  <div class="subject"><h1>Your Iceland road trip itinerary</h1><p>Northern Routes Travel · to me · Dec 7</p></div>
+  <article id="article"></article>
+</div>
+<div class="chat">?</div>
+<script>
+  // Fictional content, generated so the page stays short to read.
+  const senders = ["Northern Routes Travel", "Mina Park", "Design Weekly", "Alex Chen", "Library Notices", "Sam Rivera", "Photo Club", "Calendar", "Jordan Lee", "Bike Shop"];
+  const subjects = ["Your Iceland road trip itinerary", "Lunch on Friday?", "10 layouts worth stealing", "Slides for Monday", "Your book is ready for pickup", "Re: apartment photos", "December meetup recap", "Reminder: dentist at 3 PM", "Trip budget sheet", "Your repair is done"];
+  document.getElementById("list").innerHTML = Array.from({ length: 30 }, (_, i) =>
+    `<div class="item${i === 0 ? " selected" : ""}"><b>${senders[i % 10]}</b>${subjects[i % 10]}<br><span>Dec ${7 - Math.floor(i / 5)} · Preview of the message text…</span></div>`
+  ).join("");
+
+  const days = [
+    ["Reykjavík", "#0ea5e9, #6366f1", "Pick up the car at Keflavík and drive into the city. Walk the old harbor, then dinner on Laugavegur."],
+    ["Golden Circle", "#22c55e, #0ea5e9", "Þingvellir in the morning, Geysir at noon, and Gullfoss before the light fades."],
+    ["South Coast", "#f59e0b, #ef4444", "Seljalandsfoss and Skógafoss, then the black sand beach at Reynisfjara. Stay in Vík."],
+    ["Glacier Lagoon", "#06b6d4, #3b82f6", "Long drive east to Jökulsárlón. Boat tour at 2 PM, Diamond Beach at sunset."],
+    ["East Fjords", "#8b5cf6, #ec4899", "Slow coastal road with small fishing towns. Coffee stop in Seyðisfjörður."],
+    ["Lake Mývatn", "#14b8a6, #84cc16", "Craters, lava fields, and the nature baths in the evening."],
+    ["Akureyri", "#f97316, #eab308", "Botanical garden and whale watching from the harbor."],
+    ["Back to Reykjavík", "#64748b, #6366f1", "Drive south through Borgarnes. Return the car by 6 PM."],
+  ];
+  document.getElementById("article").innerHTML =
+    `<p>Hi there,</p><p>Here is your 8-day plan. Everything is booked; times are flexible unless marked.</p>` +
+    days.map(([place, colors, text], i) =>
+      `<div class="day"><h2>Day ${i + 1} · ${place}</h2><div class="photo" style="background: linear-gradient(135deg, ${colors})">${place}</div><p>${text}</p>
+       <table><tr><td>Drive</td><td>${90 + i * 25} km</td></tr><tr><td>Stay</td><td>Guesthouse ${String.fromCharCode(65 + i)}</td></tr></table></div>`
+    ).join("") +
+    `<p>Have a great trip,<br>Northern Routes Travel</p>`;
+</script>
+</body>
+</html>
