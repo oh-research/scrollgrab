@@ -10,6 +10,9 @@
   h2 { margin-top: 2.5rem; border-bottom: 1px solid #e5e7eb; padding-bottom: 0.25rem; }
   a { color: #6D28D9; }
   .lang { color: #6b7280; font-size: 0.9rem; }
+  #ko { display: none; }
+  #ko:target, #ko:has(:target) { display: block; }
+  body:has(#ko:target, #ko :target) #en { display: none; }
   @media (prefers-color-scheme: dark) { body { background: #111827; color: #e5e7eb; } h2 { border-color: #374151; } a { color: #a78bfa; } h1 { color: #818cf8; } }
 </style>
 </head>
@@ -52,7 +55,7 @@
 <p>먼저 써 보려면 <a href="demo/">데모 메일함</a>을 열고 오른쪽 메일 본문을 캡처해 보세요.</p>
 <p>질문, 버그, 아이디어는 <a href="https://github.com/oh-research/scrollgrab/issues">GitHub Issues</a>에 남겨 주세요. 모든 의견을 읽습니다.</p>
 
-<h2>개인정보 처리방침</h2>
+<h2 id="privacy-ko">개인정보 처리방침</h2>
 <p>최종 수정일: 2026년 12월 7일</p>
 <p>ScrollGrab은 어떤 개인정보도 수집·저장·공유하지 않습니다. 분석 도구, 광고, 추적이 없고 네트워크 요청을 보내지 않습니다.</p>
 <ul>
